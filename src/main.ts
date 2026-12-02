@@ -81,6 +81,8 @@ const POSES_NARROW: Record<string, Pose> = {
   off: { rx: 0.5, ry: 1.1, rz: 0.35, h: 0.6, screen: 'today', off: true },
 };
 const poseFor = (el: HTMLElement) => {
+  // on a phone the back view is left out: it was a full screen with nothing to read
+  if (!wide.matches && el.dataset.pose === 'back') return null;
   const pose = (wide.matches ? POSES_WIDE : POSES_NARROW)[el.dataset.pose ?? ''] ?? null;
   // on mid-size screens the hero phone sits higher and smaller, clear of the store card
   if (pose && wide.matches && el.dataset.pose === 'hero' && window.innerWidth < 1280) return { ...pose, h: 0.8, dx: -0.06, dy: -0.1 };
@@ -163,7 +165,6 @@ function sizeRail() {
 
 /* ---------- measure everything ---------- */
 const zoom = $('[data-zoom]')!;
-const zPin = $('.zoom__pin')!;
 const zFrame = $('[data-zoom-frame]')!, zImg = $('[data-zoom-img]')!, zCap = $('[data-zoom-cap]')!;
 const drifts = $$<HTMLImageElement>('[data-drift]');
 const auraCool = $('[data-aura-cool]')!, auraLime = $('[data-aura-lime]')!;
@@ -187,12 +188,10 @@ function frame(dt: number) {
   // zoom photo opens to the full width
   const zt = docTop.get(zoom) ?? 0;
   const zp = clamp((y - zt) / (zoom.offsetHeight - vh));
-  // the photo pane holds still while the section scrolls past
-  zPin.style.transform = `translate3d(0,${zp * (zoom.offsetHeight - vh)}px,0)`;
   if (!reduced) {
     const o = clamp(zp / 0.6);
     const e = 1 - Math.pow(1 - o, 3);
-    zFrame.style.clipPath = `inset(${22 * (1 - e)}% ${28 * (1 - e)}%)`;
+    zFrame.style.clipPath = wide.matches ? `inset(${22 * (1 - e)}% ${28 * (1 - e)}%)` : `inset(${16 * (1 - e)}% ${12 * (1 - e)}% round ${24 * (1 - e)}px)`;
     zImg.style.transform = `scale(${1.3 - 0.3 * e})`;
     zCap.style.opacity = String(clamp((zp - 0.55) / 0.2));
     zCap.style.transform = `translateY(${(1 - clamp((zp - 0.55) / 0.2)) * 40}px)`;

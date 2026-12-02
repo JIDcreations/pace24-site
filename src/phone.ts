@@ -87,7 +87,7 @@ void main() {
 
 export function createPhone(canvas: HTMLCanvasElement, opts: { reduced: boolean }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 700 ? 1.75 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -275,6 +275,18 @@ export function createPhone(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     }
     const b = stages[i + 1];
     const raw = (scroll - a.anchor) / (b.anchor - a.anchor);
+    if (track) {
+      // on a phone the 3D phone never crosses the copy: it scrolls away inside its own stage,
+      // tips over and shrinks, then the next one rises inside the next stage
+      const out = raw < 0.5;
+      const s = out ? a : b;
+      const p = at(s);
+      const k = out ? ease(Math.min(Math.max((raw - 0.18) / 0.3, 0), 1)) : ease(Math.min(Math.max((0.82 - raw) / 0.3, 0), 1));
+      p.s *= 1 - k * 0.92;
+      p.ry += (out ? 1 : -1) * k * 1.4;
+      p.rx += k * 0.35;
+      return { p, screen: pick(s, scroll), visible: s.pose.off || k > 0.97 ? 0 : 1 };
+    }
     const hold = track ? 0.3 : 0.18;
     const t = ease(Math.min(Math.max((raw - hold) / (1 - hold * 2), 0), 1));
     const pa = at(a), pb = at(b);
@@ -298,7 +310,8 @@ export function createPhone(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     setScreen(scr);
     const k = first || opts.reduced ? 1 : 1 - Math.pow(0.0008, dt);
     first = false;
-    (Object.keys(live) as (keyof Live)[]).forEach((key) => { live[key] = lerp(live[key], p[key], k); });
+    // on a phone the position follows the page exactly, so it never lags behind native scrolling
+    (Object.keys(live) as (keyof Live)[]).forEach((key) => { live[key] = track && (key === 'x' || key === 'y') ? p[key] : lerp(live[key], p[key], k); });
     mouse.sx = lerp(mouse.sx, mouse.x, 1 - Math.pow(0.02, dt));
     mouse.sy = lerp(mouse.sy, mouse.y, 1 - Math.pow(0.02, dt));
     vel = lerp(vel, Math.max(-60, Math.min(60, velocity)), 1 - Math.pow(0.05, dt));
@@ -314,7 +327,7 @@ export function createPhone(canvas: HTMLCanvasElement, opts: { reduced: boolean 
     const u = screenMat.uniforms;
     u.uMix.value = Math.min(1, u.uMix.value + dt * (opts.reduced ? 99 : 2.4));
     u.uTime.value = time;
-    root.visible = visible > 0 || Math.abs(live.y) < worldH();
+    root.visible = track ? visible > 0 && live.s > 0.002 : visible > 0 || Math.abs(live.y) < worldH();
     renderer.render(scene, camera);
   }
 
