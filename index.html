@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>pace24, a coach app that plans your training around your life</title>
+  <meta name="description" content="pace24 is a coach app for running, riding and swimming that plans your week around work, study and family. The web app is free." />
+  <meta name="theme-color" content="#0e0d0d" />
+  <link rel="icon" href="/logo/pace24-icon-lime.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/FunnelDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/FunnelSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="loader" aria-hidden="true" data-loader>
+    <div class="loader__dial">
+      <svg viewBox="0 0 120 120" width="120" height="120"><circle class="loader__track" cx="60" cy="60" r="54" /><circle class="loader__arc" cx="60" cy="60" r="54" pathLength="1" data-arc /></svg>
+      <span class="loader__mark">24</span>
+    </div>
+    <span class="loader__clock" data-count>00:00</span>
+  </div>
+
+  <div class="aura" aria-hidden="true" data-aura><i data-aura-cool></i><i data-aura-lime></i></div>
+  <canvas class="stage3d" aria-hidden="true" data-phone-canvas></canvas>
+
+  <header class="top">
+    <a class="top__home" href="#top" aria-label="pace24, back to the top">
+      <img src="/logo/pace24-logo-on-jet.svg" alt="pace24" width="131" height="40" />
+    </a>
+  </header>
+
+  <nav class="dock" aria-label="Sections" data-dock>
+    <a class="dock__home" href="#top" aria-label="Back to the top"><img src="/logo/pace24-icon-lime.svg" alt="" width="36" height="36" /></a>
+    <div class="dock__links">
+      <a href="#plan">How it works</a>
+      <a href="#today">The app</a>
+      <a href="#cliff">Our story</a>
+      <a href="#faq">Questions</a>
+    </div>
+    <button class="dock__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
+    <a class="dock__cta" href="#access">Get early access</a>
+  </nav>
+
+  <div class="menu" id="menu" hidden data-menu>
+    <nav aria-label="Menu">
+      <a href="#plan">How it works</a>
+      <a href="#today">The app</a>
+      <a href="#cliff">Our story</a>
+      <a href="#devices">Devices</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <!-- Hero: the phone floats in on the right, the promise on the left -->
+    <section class="hero" id="top">
+      <figure class="hero__bg" aria-hidden="true"><img src="/img/p24-run-03-glow-land.jpg" alt="" width="2180" height="1190" fetchpriority="high" /></figure>
+      <div class="hero__copy">
+        <h1 class="hero__title">
+          <span class="line"><span>Your 24 hours,</span></span>
+          <span class="line"><span>planned.</span></span>
+        </h1>
+        <p class="hero__lead reveal">An endurance coach that plans around your hours, with or without a wearable. For running, riding or swimming, around work, study and family.</p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--lime" href="#access">Get early access</a>
+          <a class="btn-round" href="#life" aria-label="Scroll to the story"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+        </div>
+      </div>
+      <div class="hero__stage" data-stage data-pose="hero"></div>
+      <aside class="hero__card reveal" aria-label="The phone apps">
+        <p>Free to join the waitlist. iPhone and Android apps coming soon.</p>
+        <div class="stores">
+          <img src="/stores/app-store.svg" alt="App Store, coming soon" width="120" height="40" />
+          <img src="/stores/google-play.png" alt="Google Play, coming soon" width="133" height="40" />
+        </div>
+        <p class="stores__soon">Coming soon</p>
+      </aside>
+    </section>
+
+    <!-- Statement: the phone turns round -->
+    <section class="say" id="life">
+      <div class="say__stage" data-stage data-pose="back"></div>
+      <p class="say__text" data-words>A job. A study. Kids. A commute. And still something you train for. pace24 plans the sessions around all of it, inside the hours you actually have.</p>
+    </section>
+
+    <!-- Plan -->
+    <section class="act act--plan" id="plan">
+      <div class="act__copy">
+        <h2 class="h-xl"><span class="line"><span>Two weeks ahead.</span></span><span class="line"><span>Inside your hours.</span></span></h2>
+        <p class="lead">From today to race day: the coach builds the season in blocks and fills the next two weeks with sessions. Tell it your free days, your hours per week, your long day and your goal, in your own words if you like. It writes every session with its structure and zones, and keeps the week inside the hours you gave it.</p>
+      </div>
+      <div class="act__stage" data-stage data-pose="plan"></div>
+    </section>
+
+    <!-- Approve -->
+    <section class="act act--approve" id="approve">
+      <div class="act__stage" data-stage data-pose="approve"></div>
+      <div class="act__copy">
+        <h2 class="h-xl"><span class="line"><span>Every change, shown</span></span><span class="line"><span>before it lands.</span></span></h2>
+        <p class="lead">Each week arrives as a proposal, with its hours and its load. One tap puts it on your calendar and sends the sessions to your watch. Not sure? Ask the coach first.</p>
+      </div>
+    </section>
+
+    <!-- Timer, landscape -->
+    <section class="timer" id="timer">
+      <h2 class="timer__title h-xl">Press start.<br />Or just tap Done.</h2>
+      <div class="timer__stage" data-stage data-pose="timer"></div>
+      <p class="timer__lead lead">No watch needed. The guided timer takes you through every interval, for sessions up to 90 minutes. Or tap Done when you finish, and it counts.</p>
+    </section>
+
+    <!-- Reshape, live on the phone -->
+    <section class="act act--try" id="today">
+      <div class="act__copy">
+        <h2 class="h-xl"><span class="line"><span>Short on time?</span></span><span class="line"><span>One tap.</span></span></h2>
+        <p class="lead">Pick the day you might have. Watch the session on the phone reshape itself.</p>
+        <div class="chips" role="radiogroup" aria-label="How your day looks">
+          <button type="button" class="chip is-on" role="radio" aria-checked="true" data-shape="plan">As planned</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-shape="45">Only 45 min</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-shape="30">Only 30 min</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-shape="tired">Feeling tired</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-shape="great">Feeling great</button>
+        </div>
+        <dl class="readout" aria-live="polite">
+          <div><dt>time</dt><dd data-try-min>80 min</dd></div>
+          <div><dt>load</dt><dd data-try-load>75</dd></div>
+          <div><dt>hard minutes</dt><dd data-try-hard>36</dd></div>
+        </dl>
+        <p class="fine">An example session for an invented athlete. The app is still in design: the phone shows the idea, not the final screens.</p>
+      </div>
+      <div class="act__stage" data-stage data-pose="try"></div>
+    </section>
+
+    <!-- Photo that opens to the full width -->
+    <section class="zoom" aria-label="Swimmers in open water" data-zoom data-stage data-pose="off" data-anchor="end">
+      <div class="zoom__pin">
+        <figure class="zoom__frame" data-zoom-frame>
+          <img src="/img/p24-swim-03-glow-land.jpg" alt="Swimmers in open water, arms breaking the surface in lime light" width="2180" height="1190" loading="lazy" data-zoom-img />
+        </figure>
+        <p class="zoom__cap" data-zoom-cap>Run, ride or swim.<br />One coach. One week that fits.</p>
+      </div>
+    </section>
+
+    <!-- The morning read -->
+    <section class="act act--read" id="read">
+      <div class="act__stage" data-stage data-pose="coach"></div>
+      <div class="act__copy">
+        <h2 class="h-xl"><span class="line"><span>You feel fine.</span></span><span class="line"><span>Your night says otherwise.</span></span></h2>
+        <dl class="figs">
+          <div><dt>HRV</dt><dd>48<small>ms</small></dd><p>your 28-day average 63</p></div>
+          <div><dt>Resting heart rate</dt><dd>52<small>bpm</small></dd><p>+6 on your 28-day average</p></div>
+          <div><dt>Sleep</dt><dd>5:40<small>h</small></dd><p>28-day average 7:20</p></div>
+        </dl>
+        <p class="lead">Sleep, HRV and resting heart rate sit beside your own 28-day average. Ask why, and the coach answers with your numbers. You decide what changes.</p>
+      </div>
+    </section>
+
+    <section class="see" aria-label="What you see in the app" data-stage data-pose="off">
+      <h2 class="h-xl see__title">What you see.</h2>
+      <ul class="see__list">
+        <li><span>Your calendar</span><small>two weeks of sessions: done, missed, moved and planned</small></li>
+        <li><span>Fitness, fatigue and form</span><small>from every session you record</small></li>
+        <li><span>Your progress</span><small>weekly and monthly totals, and your best efforts</small></li>
+        <li><span>The coach’s memory</span><small>what it remembers between conversations, each item with its source and an end date</small></li>
+      </ul>
+    </section>
+
+    <section class="science" aria-label="When the numbers disagree">
+      <h2 class="h-xl science__title">When the numbers disagree.</h2>
+      <ul class="science__list">
+        <li><h3>You feel fine, the watch disagrees.</h3><p>Alcohol lowers overnight HRV and raises resting heart rate, dose by dose. The coach reads the night, not the mood.</p><cite>Pietilä 2018</cite></li>
+        <li><h3>High HRV is not always good news.</h3><p>In overload, HRV can rise while performance falls. The coach reads it next to load and how you feel.</p><cite>Le Meur 2013</cite></li>
+        <li><h3>A short night costs a few percent.</h3><p>Six hours of sleep or less takes about 7.6 % off performance on average, most in afternoon sessions.</p><cite>Craven 2022</cite></li>
+      </ul>
+      <p class="science__more">Also behind the coach: Banister 1975, Plews 2013, Saw 2016, Javaloyes 2019, Impellizzeri 2019.</p>
+    </section>
+
+    <!-- Cliff Young, type only -->
+    <section class="cliff" id="cliff">
+      <div class="cliff__stat" data-stage data-pose="off">
+        <span class="cliff__num" data-km>875</span><span class="cliff__unit">km</span>
+      </div>
+      <p class="cliff__text" data-words>1983. Cliff Young, 61, potato and sheep farmer. 875 km, Sydney to Melbourne. He turned up in his first pair of running shoes, among sponsored runners half his age. He ran slower than everyone, and never stopped. While the others slept, he kept going. He won.</p>
+      <h2 class="cliff__line">
+        <span class="line"><span>Ordinary lives.</span></span>
+        <span class="line"><span>Extraordinary things.</span></span>
+      </h2>
+      <div class="cliff__why">
+        <p><strong>pace</strong> is a plan you can keep up, week after week. <strong>24</strong> is the hours you actually have. You don’t have to be fast. You have to keep going.</p>
+        <a href="https://en.wikipedia.org/wiki/Cliff_Young_(athlete)" rel="noopener">Read Cliff’s story</a>
+      </div>
+    </section>
+
+    <!-- Ordinary days, a rail that moves sideways -->
+    <section class="rail" id="lives" aria-label="Made for the hours you actually have" data-rail data-stage data-pose="off" data-anchor="end">
+      <div class="rail__pin">
+        <div class="rail__track" data-rail-track>
+          <div class="rail__intro">
+            <h2 class="h-xl">Made for the hours you actually have.</h2>
+            <p class="lead">Not for pros. For people with a job, a study, kids and a commute.</p>
+          </div>
+          <figure class="rail__card">
+            <img src="/img/p24-run-04-glow-port.jpg" alt="A runner on a city street at speed" width="952" height="1190" loading="lazy" />
+            <figcaption><strong>05:40</strong> Forty minutes before the early shift.</figcaption>
+          </figure>
+          <figure class="rail__card">
+            <img src="/img/p24-ride-01-glow-port.jpg" alt="A cyclist’s legs and wheel, blurred with motion" width="952" height="1190" loading="lazy" />
+            <figcaption><strong>Exam week.</strong> The plan knows, and gets lighter.</figcaption>
+          </figure>
+          <figure class="rail__card">
+            <img src="/img/p24-swim-01-glow-port.jpg" alt="A swimmer in cap and goggles at the side of the pool" width="952" height="1190" loading="lazy" />
+            <figcaption><strong>Wednesday, 40 minutes.</strong> Pool time after the kids are in bed.</figcaption>
+          </figure>
+          <figure class="rail__card">
+            <img src="/img/p24-ride-04-ambient-port.jpg" alt="A cyclist riding alone on an open road" width="952" height="1190" loading="lazy" />
+            <figcaption><strong>Sunday.</strong> The one long ride of the week.</figcaption>
+          </figure>
+          <figure class="rail__card">
+            <img src="/img/p24-run-05-ambient-port.jpg" alt="A runner with a race number, mid-stride" width="952" height="1190" loading="lazy" />
+            <figcaption><strong>Race day.</strong> Twelve weeks of ordinary Tuesdays.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Devices -->
+    <section class="act act--devices" id="devices">
+      <div class="act__copy">
+        <h2 class="h-xl"><span class="line"><span>Works with what</span></span><span class="line"><span>you train on.</span></span></h2>
+        <p class="lead">Seven devices connect to pace24 directly. A free account with a training-data service brings in many more. Or skip devices and tap Done.</p>
+        <p class="flow"><span>In.</span> Your session arrives from your watch, bike computer or app. <span>Read.</span> The coach reads it with your sleep and HRV, against your own normal. <span>Out.</span> The next planned workout reaches your device, every interval in it.</p>
+        <ul class="devices">
+          <li><span>Your watch</span><small>connect once, sessions arrive by themselves</small></li>
+          <li><span>Your bike computer</span><small>planned rides go out, finished rides come back</small></li>
+          <li><span>Your phone</span><small>phone health data comes with the iPhone and Android apps</small></li>
+          <li><span>A .fit file</span><small>import any ride, run or swim</small></li>
+          <li><span>Done</span><small>one tap, no device at all</small></li>
+        </ul>
+      </div>
+      <div class="act__stage" data-stage data-pose="devices"></div>
+    </section>
+
+    <!-- Two photos, edge to edge -->
+    <section class="pair" aria-label="Riders and runners">
+      <div class="pair__a" data-stage data-pose="off"><img src="/img/p24-ride-02-glow-land.jpg" alt="A group of cyclists riding fast through a corner" width="2180" height="1190" loading="lazy" data-drift="-8" /></div>
+      <div class="pair__b"><img src="/img/p24-run-02-glow-port.jpg" alt="Two runners mid-stride on a city street" width="952" height="1190" loading="lazy" data-drift="8" /></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <h2 class="h-xl faq__title">Questions athletes ask.</h2>
+      <div class="faq__list">
+        <details>
+          <summary>Which devices does it work with?</summary>
+          <p>Seven devices connect directly, with sleep and HRV where the device records them. Many more connect through a free account with a training-data service.</p>
+        </details>
+        <details>
+          <summary>Do I need a wearable or power meter?</summary>
+          <p>No. You can follow your plan and record a workout yourself. If you connect a supported device or service, pace24 can read the data it provides.</p>
+        </details>
+        <details>
+          <summary>Is it really based on science?</summary>
+          <p>The coach reads your data the way the research does: HRV against your own normal, and load as fitness and fatigue. The studies are on this page.</p>
+        </details>
+        <details>
+          <summary>Does the coach change my plan without asking?</summary>
+          <p>No. It proposes a change with the numbers behind it. You decide.</p>
+        </details>
+        <details>
+          <summary>I lift too. Does it plan strength?</summary>
+          <p>Yes. Tell it which days you lift and it plans around them, and logs your sets, reps and weight.</p>
+        </details>
+        <details>
+          <summary>Which sports does it plan?</summary>
+          <p>Cycling, running or swimming, one sport per season, plus strength on the days you lift.</p>
+        </details>
+        <details>
+          <summary>Is there a phone app?</summary>
+          <p>Yes. The iPhone and Android apps are coming soon to the App Store and Google Play. Until then, pace24 runs in your phone’s browser.</p>
+        </details>
+        <details>
+          <summary>What happens to my data?</summary>
+          <p>Your data is used only to coach you. It is never sold.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>The web app is free. The app stores show any available phone subscriptions and local prices.</p>
+        </details>
+        <details>
+          <summary>Which languages can I use with the coach?</summary>
+          <p>You can talk to your coach in English or Dutch.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Close -->
+    <section class="access" id="access">
+      <h2 class="access__title">Make your hours count.</h2>
+      <p class="access__lead">A coach that plans around your life and reads your data. Join the waitlist for early access.</p>
+      <form class="access__form" data-endpoint="" novalidate data-form>
+        <label for="email">Your email</label>
+        <div class="access__row">
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+          <button class="btn btn--jet" type="submit">Join the waitlist</button>
+        </div>
+        <p class="access__help" data-form-msg>Free to join the waitlist. We email you when your spot opens.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__grid">
+      <p class="foot__line">Helping ordinary people reach extraordinary things.</p>
+      <nav class="foot__links" aria-label="Footer">
+        <a href="/#plan">How it works</a>
+        <a href="/#today">The app</a>
+        <a href="/#cliff">Our story</a>
+        <a href="/#faq">Questions</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://www.instagram.com/pace24app/" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="foot__mast" aria-hidden="true"><img src="/logo/pace24-logo-on-jet.svg" alt="" width="656" height="200" /></div>
+    <div class="foot__legal">
+      <p>A project of <a href="https://houthoofddigital.be" rel="noopener">Houthoofd Digital</a>, Deinze, Belgium.</p>
+      <p>Photos treated in the pace24 style. Example data comes from invented athletes. The app is in design; the phone shows concept screens.</p>
+    </div>
+  </footer>
+
+  <noscript><style>.loader { display: none !important; } .line > span, .reveal { transform: none !important; opacity: 1 !important; }</style></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
